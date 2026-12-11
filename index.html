@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111827"><link rel="manifest" href="manifest.webmanifest">
+<title>FarApp</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top"><div><div class="brand">♫ FarApp</div><small>Seu repertório, no seu ritmo.</small></div><button id="backupBtn" class="ghost">Backup</button></header>
+<main>
+<section id="home" class="screen active">
+  <div class="section-head"><div><h1>Biblioteca</h1><p id="masterStatus">Nenhum PDF mestre importado</p></div><button id="masterBtn">PDF mestre</button></div>
+  <input id="search" class="search" placeholder="Buscar música, artista, tom ou tag…" autocomplete="off">
+  <div class="toolbar"><span id="songCount">0 músicas</span><button id="addSongBtn" class="secondary">+ Cadastrar música</button></div>
+  <div id="songs" class="stack"></div>
+  <div class="section-head sets-head"><div><h2>Repertórios</h2><p>Monte e organize suas apresentações.</p></div><button id="newSetBtn" class="secondary">+ Criar</button></div>
+  <div id="setlists" class="stack"></div>
+</section>
+<section id="setDetail" class="screen">
+  <div class="section-head"><div><button id="backHome" class="back">← Biblioteca</button><h1 id="setTitle">Repertório</h1><p id="setMeta"></p></div><button id="playSet">▶ Apresentar</button></div>
+  <div class="toolbar"><button id="addToSet" class="secondary">+ Adicionar músicas</button><button id="renameSet" class="ghost">Renomear</button></div>
+  <div id="setSongs" class="stack"></div>
+</section>
+<section id="stage" class="screen stage">
+  <div class="stage-top"><button id="stageBack" class="stage-btn">✕</button><div><b id="stageTitle">Música</b><small id="stageCounter"></small></div><button id="stageSearch" class="stage-btn">⌕</button></div>
+  <div class="pdf-area"><iframe id="pdfFrame" title="Página da cifra" allow="fullscreen"></iframe></div>
+  <div class="stage-controls"><button id="prevSong">← Anterior</button><button id="nextSong">Próxima →</button></div>
+</section>
+</main>
+<dialog id="masterDialog"><form method="dialog"><div class="dialog-head"><h2>PDF mestre</h2><button class="x" value="cancel">×</button></div>
+<p>Importe o PDF que reúne suas cifras. Para atualizar, selecione a nova versão do mesmo arquivo.</p>
+<label class="filepick">Selecionar PDF<input id="masterFile" type="file" accept="application/pdf"></label>
+<p id="masterInfo" class="hint"></p><div class="actions"><button value="cancel" class="secondary">Fechar</button></div></form></dialog>
+<dialog id="songDialog"><form id="songForm"><div class="dialog-head"><h2 id="songDialogTitle">Cadastrar música</h2><button type="button" class="x" data-close="songDialog">×</button></div>
+<label>Título<input id="songName" required></label><label>Artista<input id="artist"></label>
+<div class="two"><label>Tom<input id="key" placeholder="Ex.: Drop D"></label><label>Página no PDF<input id="page" type="number" min="1" step="1" required placeholder="Ex.: 12"></label></div>
+<label>Categoria / tags<input id="tags" placeholder="Rock, acústico, nacional…"></label>
+<div class="actions"><button type="button" class="secondary" data-close="songDialog">Cancelar</button><button type="submit">Salvar música</button></div></form></dialog>
+<dialog id="setDialog"><form id="setForm"><div class="dialog-head"><h2>Novo repertório</h2><button type="button" class="x" data-close="setDialog">×</button></div><label>Nome<input id="setName" required placeholder="Ex.: Bar — sexta-feira"></label><div class="actions"><button type="button" class="secondary" data-close="setDialog">Cancelar</button><button type="submit">Criar</button></div></form></dialog>
+<dialog id="pickDialog"><form method="dialog"><div class="dialog-head"><h2>Adicionar ao repertório</h2><button class="x" value="cancel">×</button></div><input id="pickSearch" class="search" placeholder="Buscar música…"><div id="pickSongs" class="stack"></div></form></dialog>
+<dialog id="searchDialog"><form method="dialog"><div class="dialog-head"><h2>Biblioteca</h2><button class="x" value="cancel">×</button></div><input id="stageSearchInput" class="search" placeholder="Buscar música…"><p class="hint">Ao escolher uma música, ela abre. Ao voltar, você retorna ao mesmo ponto do repertório.</p><div id="stageResults" class="stack"></div></form></dialog>
+<dialog id="backupDialog"><form method="dialog"><div class="dialog-head"><h2>Backup e restauração</h2><button class="x" value="cancel">×</button></div><p>O backup inclui o PDF mestre, músicas e repertórios.</p><button id="exportBackup" type="button">Exportar backup</button><label class="filepick">Restaurar backup<input id="restoreFile" type="file" accept="application/json"></label></form></dialog>
+<div id="toast"></div>
+<script src="app.js"></script>
+</body></html>
